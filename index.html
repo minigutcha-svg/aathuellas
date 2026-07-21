@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Amamos. Aprendemos. Transformamos</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huellas de la Esperanza - Modelo Educativo</title>
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1A5276;
+            --primary-light: #2E86C1;
+            --secondary: #E67E22;
+            --accent: #27AE60;
+            --dark: #1C2833;
+            --light: #F8F9FA;
+            --gradient: linear-gradient(135deg, #1A5276 0%, #2E86C1 100%);
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            padding: 0 2rem;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-brand .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+            padding: 80px 2rem 60px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 800px;
+            height: 800px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text h1 span {
+            color: #F1C40F;
+        }
+
+        .hero-text .subtitulo {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1rem;
+            letter-spacing: 4px;
+        }
+
+        .hero-text .subtitulo strong {
+            font-weight: 700;
+            color: #F1C40F;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-circles {
+            position: relative;
+            width: 400px;
+            height: 400px;
+        }
+
+        .hero-circles .circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .hero-circles .circle:nth-child(1) {
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            animation-delay: 0s;
+        }
+
+        .hero-circles .circle:nth-child(2) {
+            width: 70%;
+            height: 70%;
+            top: 15%;
+            left: 15%;
+            animation-delay: 1s;
+            border-color: rgba(241, 196, 15, 0.3);
+        }
+
+        .hero-circles .circle:nth-child(3) {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            animation-delay: 2s;
+            border-color: rgba(255,255,255,0.4);
+            background: rgba(241, 196, 15, 0.1);
+        }
+
+        .hero-circles .center-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: white;
+            opacity: 0.5;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.7; }
+        }
+
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-header p {
+            max-width: 600px;
+            margin: 1rem auto 0;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .steam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 290px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .flip-card-front {
+            background: white;
+        }
+
+        .flip-card-front .icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .flip-card-front h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .flip-card-front .aporte {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 0.3rem 0;
+        }
+
+        .flip-card-front .pregunta-box {
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.3rem;
+        }
+
+        .flip-card-front .click-hint {
+            color: #999;
+            font-size: 0.7rem;
+            margin-top: 0.6rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            background: white;
+            text-align: left;
+            justify-content: flex-start;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .flip-card-back p {
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .flip-card-back .back-icon {
+            font-size: 2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .flip-card-back h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .flip-card.science .flip-card-front { border-top: 5px solid #2E86C1; }
+        .flip-card.science .flip-card-front .aporte { color: #2E86C1; }
+        .flip-card.science .flip-card-front .pregunta-box { background: #f0f7ff; color: #1A5276; }
+        .flip-card.science .flip-card-back { border-top: 5px solid #2E86C1; }
+
+        .flip-card.technology .flip-card-front { border-top: 5px solid #8E44AD; }
+        .flip-card.technology .flip-card-front .aporte { color: #8E44AD; }
+        .flip-card.technology .flip-card-front .pregunta-box { background: #f4ecf7; color: #1A5276; }
+        .flip-card.technology .flip-card-back { border-top: 5px solid #8E44AD; }
+
+        .flip-card.engineering .flip-card-front { border-top: 5px solid #E67E22; }
+        .flip-card.engineering .flip-card-front .aporte { color: #E67E22; }
+        .flip-card.engineering .flip-card-front .pregunta-box { background: #fdf2e9; color: #1A5276; }
+        .flip-card.engineering .flip-card-back { border-top: 5px solid #E67E22; }
+
+        .flip-card.art .flip-card-front { border-top: 5px solid #E74C3C; }
+        .flip-card.art .flip-card-front .aporte { color: #E74C3C; }
+        .flip-card.art .flip-card-front .pregunta-box { background: #fdedec; color: #1A5276; }
+        .flip-card.art .flip-card-back { border-top: 5px solid #E74C3C; }
+
+        .flip-card.mathematics .flip-card-front { border-top: 5px solid #27AE60; }
+        .flip-card.mathematics .flip-card-front .aporte { color: #27AE60; }
+        .flip-card.mathematics .flip-card-front .pregunta-box { background: #e8f5e9; color: #1A5276; }
+        .flip-card.mathematics .flip-card-back { border-top: 5px solid #27AE60; }
+
+        .columnas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .columna-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .columna-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .columna-card .header {
+            padding: 2rem;
+            color: white;
+        }
+
+        .columna-card .header.steam { background: linear-gradient(135deg, #1A5276, #2E86C1); }
+        .columna-card .header.pbl { background: linear-gradient(135deg, #E67E22, #F39C12); }
+        .columna-card .header.mtss { background: linear-gradient(135deg, #8E44AD, #A569BD); }
+        .columna-card .header.movilidad { background: linear-gradient(135deg, #27AE60, #2ECC71); }
+
+        .columna-card .header h3 {
+            font-size: 1.5rem;
+        }
+
+        .columna-card .body {
+            padding: 2rem;
+        }
+
+        .columna-card .body ul {
+            list-style: none;
+        }
+
+        .columna-card .body li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .columna-card .body li i {
+            color: var(--secondary);
+        }
+
+        .tabs-container {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .tabs-nav {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #eee;
+        }
+
+        .tabs-nav button {
+            flex: 1;
+            padding: 1.2rem;
+            border: none;
+            background: none;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #666;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tabs-nav button:hover {
+            color: var(--primary);
+        }
+
+        .tabs-nav button.active {
+            color: var(--primary);
+        }
+
+        .tabs-nav button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 20%;
+            right: 20%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 2rem;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content .subtarea {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .tab-content .subtarea h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .mtss-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .mtss-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .mtss-card:hover {
+            transform: scale(1.03);
+        }
+
+        .mtss-card .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .mtss-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .mtss-card .rol {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .mtss-card .funcion {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #eee;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .mtss-card.active .funcion {
+            display: block;
+        }
+
+        .reglas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .regla-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .regla-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .regla-card .numero {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            opacity: 0.1;
+            display: block;
+            margin-bottom: -2rem;
+        }
+
+        .regla-card h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-content h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-content p, .footer-content a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            line-height: 2;
+        }
+
+        .footer-content a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.4);
+            transition: var(--transition);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(230, 126, 34, 0.5);
+        }
+
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-text p {
+                margin: 0 auto 2rem;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-circles {
+                width: 300px;
+                height: 300px;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .hero-text .subtitulo {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 1rem 2rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                gap: 0.5rem;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-toggle {
+                display: flex;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            .hero-text .subtitulo {
+                font-size: 1.2rem;
+            }
+            .flip-card {
+                height: 260px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 0 1rem;
+            }
+            section {
+                padding: 3rem 1rem;
+            }
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+            .hero-text .subtitulo {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+            .columna-card .header {
+                padding: 1.5rem;
+            }
+            .mtss-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .flip-card {
+                height: 240px;
+            }
+            .flip-card-back p {
+                font-size: 0.8rem;
+            }
+            .flip-card-front .pregunta-box {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-brand">
+            <span class="logo-icon"><i class="fas fa-seedling"></i></span>
+            Huellas de la Esperanza
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#esquema">Esquema</a></li>
+            <li><a href="#modelo">Modelo</a></li>
+            <li><a href="#columnas">4 Columnas</a></li>
+            <li><a href="#tareas">Tareas</a></li>
+            <li><a href="#mtss">MTSS</a></li>
+            <li><a href="#cronograma">Cronograma</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div style="display:inline-block;background:rgba(255,255,255,0.15);padding:0.3rem 1rem;border-radius:50px;color:white;font-size:0.8rem;margin-bottom:1.5rem;font-weight:600;">
+                    <i class="fas fa-graduation-cap"></i> Modelo Educativo 2025
+                </div>
+                <h1>C.E <span>Huellas de la Esperanza</span></h1>
+                <div class="subtitulo"><strong>Amamamos.</strong> Aprendemos. Transformamos</div>
+                <p>STEAM + PBL + MTSS = Movilidad Social para los niños de Malambo</p>
+                <div class="hero-buttons">
+                    <a href="#modelo" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Explorar modelo
+                    </a>
+                    <a href="#esquema" class="btn btn-secondary">
+                        <i class="fas fa-play"></i> Conocer más
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-circles">
+                    <div class="circle"></div>
+                    <div class="circle"></div>
+                    <div class="circle"></div>
+                    <div class="center-icon"><i class="fas fa-school"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ESQUEMA DEL MODELO ===== -->
+    <section id="esquema" style="background:white;border-radius:var(--radius);box-shadow:var(--shadow);padding:3rem 2rem;margin-top:0;">
+        <div class="section-header">
+            <span class="badge">Visión General</span>
+            <h2>Nuestra Teoría del Cambio</h2>
+            <p>El sistema completo que guía nuestra propuesta educativa</p>
+        </div>
+        <div style="max-width:1000px;margin:0 auto;">
+
+            <div style="background:var(--gradient);padding:1.5rem;border-radius:var(--radius);text-align:center;color:white;margin-bottom:1.5rem;">
+                <div style="font-size:1.8rem;font-weight:800;">🎯 META: EDUCACIÓN DE CALIDAD</div>
+                <div style="font-size:1.2rem;opacity:0.9;">para los niños y niñas de Malambo</div>
+            </div>
+
+            <div style="text-align:center;font-size:1.5rem;color:var(--secondary);padding:0.3rem 0;">
+                <i class="fas fa-arrow-down"></i>
+            </div>
+
+            <div style="background:#f0f7ff;padding:1.5rem;border-radius:var(--radius);border-left:6px solid #2E86C1;margin-bottom:1.5rem;">
+                <div style="font-size:1.3rem;font-weight:700;color:var(--primary);margin-bottom:0.5rem;">📌 PROPÓSITO DEL CURRÍCULO</div>
+                <p style="font-weight:600;color:#1A5276;">Niños que:</p>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.5rem;margin:0.5rem 0;">
+                    <span style="background:white;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.9rem;text-align:center;">💡 Piensen creativamente</span>
+                    <span style="background:white;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.9rem;text-align:center;">🧠 Pensamiento crítico</span>
+                    <span style="background:white;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.9rem;text-align:center;">🔧 Resuelvan problemas</span>
+                    <span style="background:white;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.9rem;text-align:center;">🤝 Trabajen en equipo</span>
+                    <span style="background:white;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.9rem;text-align:center;">🗣️ Comuniquen ideas</span>
+                    <span style="background:white;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.9rem;text-align:center;">🌟 Sean buenos ciudadanos</span>
+                </div>
+                <div style="background:#e8f5e9;padding:0.3rem 1rem;border-radius:20px;display:inline-block;font-size:0.9rem;font-weight:600;color:#27AE60;margin-top:0.3rem;">
+                    Habilidades del siglo XXI
+                </div>
+            </div>
+
+            <div style="text-align:center;font-size:1.5rem;color:var(--secondary);padding:0.3rem 0;">
+                <i class="fas fa-arrow-down"></i>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+                <div style="background:linear-gradient(135deg,#1A5276,#2E86C1);padding:1.5rem;border-radius:var(--radius);color:white;text-align:center;">
+                    <div style="font-size:2.5rem;margin-bottom:0.5rem;">🔬</div>
+                    <div style="font-size:1.2rem;font-weight:700;">STEAM</div>
+                    <div style="font-size:0.9rem;opacity:0.9;">Ciencia · Tecnología · Ingeniería · Arte · Matemáticas</div>
+                </div>
+                <div style="background:linear-gradient(135deg,#E67E22,#F39C12);padding:1.5rem;border-radius:var(--radius);color:white;text-align:center;">
+                    <div style="font-size:2.5rem;margin-bottom:0.5rem;">📋</div>
+                    <div style="font-size:1.2rem;font-weight:700;">PBL</div>
+                    <div style="font-size:0.9rem;opacity:0.9;">Aprender haciendo · Desafíos reales · Trabajo colaborativo</div>
+                </div>
+            </div>
+            <div style="background:#fdf2e9;padding:0.8rem 1rem;border-radius:var(--radius);text-align:center;border:2px solid #f5cba7;margin-bottom:1.5rem;">
+                <span style="font-weight:600;color:#E67E22;">ESTRATEGIA PEDAGÓGICA:</span>
+                <span style="font-weight:700;">La vía para desarrollar las habilidades del siglo XXI</span>
+            </div>
+
+            <div style="text-align:center;font-size:1.5rem;color:var(--secondary);padding:0.3rem 0;">
+                <i class="fas fa-arrow-down"></i>
+            </div>
+
+            <div style="background:linear-gradient(135deg,#27AE60,#2ECC71);padding:1.5rem;border-radius:var(--radius);text-align:center;color:white;margin-bottom:1.5rem;">
+                <div style="font-size:1.3rem;font-weight:700;">🚀 RESULTADO ESPERADO</div>
+                <div style="font-size:1rem;opacity:0.95;">
+                    Al llegar a bachillerato: mejor perspectiva de la realidad,<br>
+                    capacidad de transformarla y <strong style="color:#F1C40F;">MOVILIDAD SOCIAL</strong>
+                </div>
+            </div>
+
+            <div style="text-align:center;font-size:1.5rem;color:var(--secondary);padding:0.3rem 0;">
+                <i class="fas fa-arrow-down"></i>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+                <div style="background:#f3e5f5;padding:1.5rem;border-radius:var(--radius);border-left:6px solid #8E44AD;">
+                    <div style="font-size:1.8rem;text-align:center;">🎯</div>
+                    <div style="font-weight:700;color:#8E44AD;text-align:center;font-size:1.1rem;">DUA</div>
+                    <div style="font-size:0.9rem;color:#555;text-align:center;">Diseño Universal para el Aprendizaje</div>
+                    <ul style="margin-top:0.5rem;padding-left:1.2rem;font-size:0.85rem;color:#555;">
+                        <li>Hacer accesible el currículo para TODOS</li>
+                        <li>Sin importar las barreras</li>
+                    </ul>
+                </div>
+                <div style="background:#f3e5f5;padding:1.5rem;border-radius:var(--radius);border-left:6px solid #8E44AD;">
+                    <div style="font-size:1.8rem;text-align:center;">📊</div>
+                    <div style="font-weight:700;color:#8E44AD;text-align:center;font-size:1.1rem;">MTSS</div>
+                    <div style="font-size:0.9rem;color:#555;text-align:center;">Multi-Tiered System of Supports</div>
+                    <ul style="margin-top:0.5rem;padding-left:1.2rem;font-size:0.85rem;color:#555;">
+                        <li>Leer datos · Tomar decisiones</li>
+                        <li>Operar el sistema sin caos</li>
+                        <li>Comité MTSS (8 integrantes)</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="background:#fce4ec;padding:0.8rem 1rem;border-radius:var(--radius);text-align:center;border:2px solid #ef9a9a;margin-bottom:1.5rem;">
+                <span style="font-weight:600;color:#E74C3C;">GARANTÍA DE ACCESO PARA TODOS</span>
+            </div>
+
+            <div style="text-align:center;font-size:1.5rem;color:var(--secondary);padding:0.3rem 0;">
+                <i class="fas fa-arrow-down"></i>
+            </div>
+
+            <div style="background:#f8f9fa;padding:1.5rem;border-radius:var(--radius);border-left:6px solid var(--primary);margin-bottom:1.5rem;">
+                <div style="font-weight:700;color:var(--primary);font-size:1.1rem;margin-bottom:0.5rem;">📚 CURRÍCULO ACTUALIZADO Y ALINEADO</div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.8rem;">
+                    <span style="background:white;padding:0.2rem 0.8rem;border-radius:15px;font-size:0.85rem;border:1px solid #ddd;">STEAM</span>
+                    <span style="background:white;padding:0.2rem 0.8rem;border-radius:15px;font-size:0.85rem;border:1px solid #ddd;">Inglés</span>
+                    <span style="background:white;padding:0.2rem 0.8rem;border-radius:15px;font-size:0.85rem;border:1px solid #ddd;">Informática</span>
+                    <span style="background:white;padding:0.2rem 0.8rem;border-radius:15px;font-size:0.85rem;border:1px solid #ddd;">Educación Física</span>
+                    <span style="background:white;padding:0.2rem 0.8rem;border-radius:15px;font-size:0.85rem;border:1px solid #ddd;">Arte</span>
+                    <span style="background:white;padding:0.2rem 0.8rem;border-radius:15px;font-size:0.85rem;border:1px solid #ddd;">Ética</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;">
+                    <div style="background:#f0f7ff;padding:0.5rem 0.8rem;border-radius:8px;font-size:0.9rem;color:#555;">
+                        <strong>Revisión de coherencia y cohesión</strong><br>
+                        Parámetros del MEN (Ley 115, DBA, Estándares)
+                    </div>
+                    <div style="background:#e8f5e9;padding:0.5rem 0.8rem;border-radius:8px;font-size:0.9rem;color:#555;">
+                        <strong>Metas de salida por grado</strong><br>
+                        Con evidencias observables y cuantificables
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align:center;font-size:1.5rem;color:var(--secondary);padding:0.3rem 0;">
+                <i class="fas fa-arrow-down"></i>
+            </div>
+
+            <div style="background:#f8f9fa;padding:1.5rem;border-radius:var(--radius);border-left:6px solid var(--secondary);">
+                <div style="font-weight:700;color:var(--secondary);font-size:1.1rem;margin-bottom:0.5rem;">📊 SISTEMA DE EVALUACIÓN Y VALIDACIÓN</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                    <div>
+                        <div style="font-weight:600;color:var(--primary);font-size:0.95rem;">✅ Evaluaciones Internas</div>
+                        <ul style="padding-left:1.2rem;font-size:0.85rem;color:#555;">
+                            <li><strong>SIEE:</strong> Sistema de Evaluación del Colegio</li>
+                            <li><strong>Evaluaciones de grado:</strong> Metas de salida</li>
+                            <li><strong>Herramientas Cognia:</strong> ELEOT · Evaluación de desempeño docente</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div style="font-weight:600;color:var(--primary);font-size:0.95rem;">🌐 Evaluaciones Externas</div>
+                        <ul style="padding-left:1.2rem;font-size:0.85rem;color:#555;">
+                            <li><strong>EDUCATE:</strong> Validación integral del currículo</li>
+                            <li><strong>Mediciones semestrales:</strong> Verificar competencias y habilidades</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align:center;font-size:1.5rem;color:var(--accent);padding:1rem 0 0;">
+                <i class="fas fa-check-circle"></i> SISTEMA INTEGRADO Y COHERENTE
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MODELO STEAM + PBL ===== -->
+    <section id="modelo">
+        <div class="section-header">
+            <span class="badge">Modelo Pedagógico</span>
+            <h2>STEAM + PBL</h2>
+            <p>El corazón de nuestra propuesta educativa</p>
+        </div>
+
+        <div style="background:white;padding:2.5rem;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:3rem;border-left:6px solid var(--secondary);">
+            <div style="max-width:900px;margin:0 auto;">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;">
+                    <span style="font-size:2rem;">🎯</span>
+                    <h3 style="color:var(--primary);font-size:1.4rem;margin:0;">Propósito de nuestro currículo</h3>
+                </div>
+                <p style="font-size:1.1rem;color:#333;font-weight:600;margin-bottom:1rem;">
+                    Formar estudiantes que:
+                </p>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.8rem;margin-bottom:1.5rem;">
+                    <div style="background:#f0f7ff;padding:0.6rem 1rem;border-radius:8px;display:flex;align-items:center;gap:10px;">
+                        <span style="color:#2E86C1;font-size:1.2rem;">💡</span>
+                        <span style="font-weight:500;">Piensen creativamente</span>
+                    </div>
+                    <div style="background:#fdf2e9;padding:0.6rem 1rem;border-radius:8px;display:flex;align-items:center;gap:10px;">
+                        <span style="color:#E67E22;font-size:1.2rem;">🧠</span>
+                        <span style="font-weight:500;">Pensamiento crítico para tomar decisiones</span>
+                    </div>
+                    <div style="background:#e8f5e9;padding:0.6rem 1rem;border-radius:8px;display:flex;align-items:center;gap:10px;">
+                        <span style="color:#27AE60;font-size:1.2rem;">🔧</span>
+                        <span style="font-weight:500;">Resuelvan problemas de su entorno</span>
+                    </div>
+                    <div style="background:#f3e5f5;padding:0.6rem 1rem;border-radius:8px;display:flex;align-items:center;gap:10px;">
+                        <span style="color:#8E44AD;font-size:1.2rem;">🤝</span>
+                        <span style="font-weight:500;">Trabajen con otros</span>
+                    </div>
+                    <div style="background:#fce4ec;padding:0.6rem 1rem;border-radius:8px;display:flex;align-items:center;gap:10px;">
+                        <span style="color:#E74C3C;font-size:1.2rem;">🗣️</span>
+                        <span style="font-weight:500;">Comuniquen sus ideas</span>
+                    </div>
+                    <div style="background:#fff3e0;padding:0.6rem 1rem;border-radius:8px;display:flex;align-items:center;gap:10px;">
+                        <span style="color:#F39C12;font-size:1.2rem;">🌟</span>
+                        <span style="font-weight:500;">Sean buenos ciudadanos</span>
+                    </div>
+                </div>
+                <div style="background:var(--gradient);padding:1rem 1.5rem;border-radius:8px;text-align:center;">
+                    <p style="color:white;font-weight:600;font-size:1.05rem;margin:0;">
+                        <i class="fas fa-arrow-right"></i> Para lograrlo, utilizamos <strong>STEAM + PBL</strong> como estrategia pedagógica
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="steam-grid">
+            <div class="flip-card science" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="icon">🔬</div>
+                        <h3>Science</h3>
+                        <div class="aporte">Explicar fenómenos</div>
+                        <div class="pregunta-box">
+                            <i class="fas fa-question-circle"></i> ¿Por qué ocurre esto?
+                        </div>
+                        <div class="click-hint"><i class="fas fa-hand-pointer"></i> Click para explorar</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="back-icon">🔬</div>
+                        <h4>Science</h4>
+                        <p>Explicar fenómenos del entorno —mediante observación, formulación de preguntas, recogida de evidencia y construcción de explicaciones.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card mathematics" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="icon">📊</div>
+                        <h3>Mathematics</h3>
+                        <div class="aporte">Analizar relaciones y datos</div>
+                        <div class="pregunta-box">
+                            <i class="fas fa-question-circle"></i> ¿Qué patrón describe esto?
+                        </div>
+                        <div class="click-hint"><i class="fas fa-hand-pointer"></i> Click para explorar</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="back-icon">📊</div>
+                        <h4>Mathematics</h4>
+                        <p>Modelar relaciones, optimizar recursos, hacer análisis predictivo, gestionar datos e incertidumbre. No solo medir y contar, sino también predecir tendencias, encontrar funciones que describan fenómenos, optimizar soluciones bajo restricciones y comunicar con precisión.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card engineering" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="icon">⚙️</div>
+                        <h3>Engineering</h3>
+                        <div class="aporte">Diseñar soluciones bajo restricciones</div>
+                        <div class="pregunta-box">
+                            <i class="fas fa-question-circle"></i> ¿Qué solución es óptima?
+                        </div>
+                        <div class="click-hint"><i class="fas fa-hand-pointer"></i> Click para explorar</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="back-icon">⚙️</div>
+                        <h4>Engineering</h4>
+                        <p>Diseñar soluciones a problemas reales bajo criterios y restricciones —, construir prototipos, probar, fallar, rediseñar y mejorar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card technology" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="icon">💻</div>
+                        <h3>Technology</h3>
+                        <div class="aporte">Materializar soluciones</div>
+                        <div class="pregunta-box">
+                            <i class="fas fa-question-circle"></i> ¿Cómo lo concretamos con lo que tenemos?
+                        </div>
+                        <div class="click-hint"><i class="fas fa-hand-pointer"></i> Click para explorar</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="back-icon">💻</div>
+                        <h4>Technology</h4>
+                        <p>Materializar las soluciones con los recursos disponibles, entendiendo la tecnología no como dispositivos costosos sino como todo aquello que los seres humanos crean o modifican para resolver necesidades.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card art" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <div class="icon">🎨</div>
+                        <h3>Art</h3>
+                        <div class="aporte">Expresar y comunicar ideas</div>
+                        <div class="pregunta-box">
+                            <i class="fas fa-question-circle"></i> ¿Cómo lo hacemos atractivo y significativo?
+                        </div>
+                        <div class="click-hint"><i class="fas fa-hand-pointer"></i> Click para explorar</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <div class="back-icon">🎨</div>
+                        <h4>Art</h4>
+                        <p>Pensar como diseñadores: empatizar con los usuarios, definir problemas desde la experiencia humana, idear soluciones creativas, prototipar, testear y comunicar con sentido estético y narrativo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="background:linear-gradient(135deg,#fdf2e9,#fdebd0);padding:2.5rem;border-radius:var(--radius);border:2px solid #f5cba7;margin-top:2rem;text-align:center;">
+            <p style="font-size:1.05rem;line-height:1.8;color:#5D4037;max-width:900px;margin:0 auto;">
+                <strong>No se trata de una acumulación de disciplinas</strong> (Ciencia, Tecnología, Ingeniería, Arte, Matemáticas) que se enseñan por separado. 
+                <strong style="color:#E67E22;">Se trata de un enfoque integrador</strong> que permite a los estudiantes:
+            </p>
+            <p style="font-size:1.15rem;line-height:1.8;color:#1A5276;font-weight:600;max-width:900px;margin:1rem auto 0;">
+                "Comprender, decidir y actuar ante problemas complejos, movilizando de manera crítica las formas de hacer, pensar, hablar y valorar propias de la ciencia, la ingeniería, el arte, la matemática y la tecnología."
+            </p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;margin-top:1.5rem;padding-top:1.5rem;border-top:2px solid #f5cba7;">
+                <span style="background:white;padding:0.5rem 1.5rem;border-radius:50px;box-shadow:var(--shadow);font-size:0.95rem;color:#555;">
+                    ❤️ <strong>Énfasis propio:</strong> La afectividad como condición de posibilidad del aprendizaje
+                </span>
+                <span style="background:white;padding:0.5rem 1.5rem;border-radius:50px;box-shadow:var(--shadow);font-size:0.95rem;color:#555;">
+                    🚀 <strong>Propósito último:</strong> La movilidad social como fin de la educación
+                </span>
+            </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:3rem;">
+            <div style="background:white;padding:2rem;border-radius:var(--radius);box-shadow:var(--shadow);border-left:5px solid #E67E22;">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;">
+                    <span style="font-size:2rem;">📋</span>
+                    <h3 style="color:var(--primary);">Aprendizaje Basado en Proyectos (PBL)</h3>
+                </div>
+                <p style="color:#555;line-height:1.7;">
+                    Metodología activa donde los estudiantes <strong>aprenden haciendo</strong>, diseñando soluciones y enfrentándose a desafíos reales. Cada proyecto integra las disciplinas STEAM en un contexto significativo.
+                </p>
+                <ul style="margin-top:1rem;padding-left:0;list-style:none;">
+                    <li style="padding:0.3rem 0;color:#555;"><i class="fas fa-check-circle" style="color:#27AE60;"></i> Problemas del contexto local</li>
+                    <li style="padding:0.3rem 0;color:#555;"><i class="fas fa-check-circle" style="color:#27AE60;"></i> Trabajo colaborativo</li>
+                    <li style="padding:0.3rem 0;color:#555;"><i class="fas fa-check-circle" style="color:#27AE60;"></i> Evaluación con rúbricas y evidencias</li>
+                </ul>
+            </div>
+
+            <div style="background:linear-gradient(135deg,#fdf2e9,#fdebd0);padding:2rem;border-radius:var(--radius);border:2px solid #f5cba7;box-shadow:var(--shadow);">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;">
+                    <span style="font-size:2rem;">❤️</span>
+                    <h3 style="color:#E67E22;">El Nicho Afectivo</h3>
+                </div>
+                <blockquote style="font-style:italic;font-size:1.1rem;color:#555;line-height:1.7;border-left:4px solid #E67E22;padding-left:1rem;">
+                    "El aprendizaje profundo solo es posible cuando el estudiante se siente <strong>seguro, valorado y vinculado afectivamente</strong> con sus docentes y compañeros."
+                </blockquote>
+                <p style="color:#666;margin-top:1rem;font-weight:600;">
+                    El afecto es el suelo que hace posible el modelo.
+                </p>
+            </div>
+        </div>
+
+        <div style="margin-top:3rem;">
+            <h3 style="text-align:center;color:var(--primary);margin-bottom:0.5rem;font-size:1.3rem;">🌱 Nuestros proyectos de aula, el primer paso para PBL</h3>
+            
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;">
+                <div style="background:white;padding:1.5rem;border-radius:var(--radius);box-shadow:var(--shadow);text-align:center;border-bottom:4px solid #2E86C1;transition:var(--transition);cursor:pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size:2.5rem;">🌿</div>
+                    <h4 style="font-size:1rem;margin:0.5rem 0;color:var(--primary);">Huerta escolar</h4>
+                    <p style="font-size:0.85rem;color:#666;">Pensamiento de diseño + arte</p>
+                </div>
+                <div style="background:white;padding:1.5rem;border-radius:var(--radius);box-shadow:var(--shadow);text-align:center;border-bottom:4px solid #E67E22;transition:var(--transition);cursor:pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size:2.5rem;">🦋</div>
+                    <h4 style="font-size:1rem;margin:0.5rem 0;color:var(--primary);">Mariposario</h4>
+                    <p style="font-size:0.85rem;color:#666;">Experiencia educativa + ciencia</p>
+                </div>
+                <div style="background:white;padding:1.5rem;border-radius:var(--radius);box-shadow:var(--shadow);text-align:center;border-bottom:4px solid #27AE60;transition:var(--transition);cursor:pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size:2.5rem;">🐔</div>
+                    <h4 style="font-size:1rem;margin:0.5rem 0;color:var(--primary);">Gallinero</h4>
+                    <p style="font-size:0.85rem;color:#666;">Identidad visual + narrativa</p>
+                </div>
+                <div style="background:white;padding:1.5rem;border-radius:var(--radius);box-shadow:var(--shadow);text-align:center;border-bottom:4px solid #8E44AD;transition:var(--transition);cursor:pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size:2.5rem;">🐠</div>
+                    <h4 style="font-size:1rem;margin:0.5rem 0;color:var(--primary);">Acuario</h4>
+                    <p style="font-size:0.85rem;color:#666;">Paisaje acuático + narrativa</p>
+                </div>
+                <div style="background:white;padding:1.5rem;border-radius:var(--radius);box-shadow:var(--shadow);text-align:center;border-bottom:4px solid #E74C3C;transition:var(--transition);cursor:pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size:2.5rem;">🪱</div>
+                    <h4 style="font-size:1rem;margin:0.5rem 0;color:var(--primary);">Lombricultivo</h4>
+                    <p style="font-size:0.85rem;color:#666;">Juego de mesa + diseño</p>
+                </div>
+                <div style="background:white;padding:1.5rem;border-radius:var(--radius);box-shadow:var(--shadow);text-align:center;border-bottom:4px solid #F1C40F;transition:var(--transition);cursor:pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size:2.5rem;">🌸</div>
+                    <h4 style="font-size:1rem;margin:0.5rem 0;color:var(--primary);">Jardín</h4>
+                    <p style="font-size:0.85rem;color:#666;">Experiencia de contemplación</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 4 COLUMNAS ===== -->
+    <section id="columnas">
+        <div class="section-header">
+            <span class="badge">Pilares</span>
+            <h2>Las 4 Columnas del Modelo</h2>
+            <p>El respaldo académico, metodológico, operativo y filosófico de nuestra propuesta</p>
+        </div>
+        <div class="columnas-grid">
+            <div class="columna-card">
+                <div class="header steam">
+                    <h3><i class="fas fa-flask"></i> STEAM</h3>
+                    <p style="opacity:0.8;font-size:0.9rem;">Ciencia · Tecnología · Ingeniería · Arte · Matemáticas</p>
+                </div>
+                <div class="body">
+                    <p style="color:#555;margin-bottom:1rem;">El contenido: disciplinas integradas para abordar problemas desde múltiples perspectivas.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Pensamiento crítico</li>
+                        <li><i class="fas fa-check-circle"></i> Resolución de problemas</li>
+                        <li><i class="fas fa-check-circle"></i> Creatividad e innovación</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="columna-card">
+                <div class="header pbl">
+                    <h3><i class="fas fa-project-diagram"></i> PBL</h3>
+                    <p style="opacity:0.8;font-size:0.9rem;">Aprendizaje Basado en Proyectos</p>
+                </div>
+                <div class="body">
+                    <p style="color:#555;margin-bottom:1rem;">La metodología: aprender haciendo, diseñando soluciones y enfrentándose a desafíos reales.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Aprender haciendo</li>
+                        <li><i class="fas fa-check-circle"></i> Desafíos reales</li>
+                        <li><i class="fas fa-check-circle"></i> Trabajo colaborativo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="columna-card">
+                <div class="header mtss">
+                    <h3><i class="fas fa-chart-pie"></i> MTSS</h3>
+                    <p style="opacity:0.8;font-size:0.9rem;">Multi-Tiered System of Supports</p>
+                </div>
+                <div class="body">
+                    <p style="color:#555;margin-bottom:1rem;">El sistema de apoyos y datos: leer información, tomar decisiones y operar el sistema sin caos.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> DUA: currículo accesible para TODOS</li>
+                        <li><i class="fas fa-check-circle"></i> Niveles de apoyo (1, 2 y 3)</li>
+                        <li><i class="fas fa-check-circle"></i> Datos para la toma de decisiones</li>
+                        <li><i class="fas fa-check-circle"></i> Comité MTSS (8 integrantes)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="columna-card">
+                <div class="header movilidad">
+                    <h3><i class="fas fa-arrow-up"></i> Movilidad Social</h3>
+                    <p style="opacity:0.8;font-size:0.9rem;">Propósito último del modelo</p>
+                </div>
+                <div class="body">
+                    <p style="color:#555;margin-bottom:1rem;">La educación como herramienta para romper ciclos de pobreza y abrir caminos de transformación.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Oportunidades educativas</li>
+                        <li><i class="fas fa-check-circle"></i> Desarrollo integral</li>
+                        <li><i class="fas fa-check-circle"></i> Transformación familiar y social</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TAREAS (TABS) ===== -->
+    <section id="tareas">
+        <div class="section-header">
+            <span class="badge">Gestión</span>
+            <h2>Tareas Fundamentales</h2>
+            <p>Las acciones que guían nuestra gestión académica e institucional</p>
+        </div>
+        <div class="tabs-container">
+            <div class="tabs-nav">
+                <button class="active" onclick="switchTab(this, 'tab1')">
+                    <i class="fas fa-book"></i> Grupo 1: Currículo
+                </button>
+                <button onclick="switchTab(this, 'tab2')">
+                    <i class="fas fa-chalkboard-teacher"></i> Grupo 2: Implementación
+                </button>
+            </div>
+
+            <div class="tab-content active" id="tab1">
+                <h3 style="color:var(--primary);margin-bottom:1.5rem;">📚 Tarea 1: Creación de un Currículo Actualizado y Alineado</h3>
+                <p style="color:#555;margin-bottom:1.5rem;font-size:0.95rem;">
+                    El Colegio debe garantizar un currículo que esté actualizado y alineado con los requerimientos de la legislación colombiana (Ley 115, Decreto 1075, DBA, Estándares, etc.) y con las tendencias pedagógicas contemporáneas (STEAM, PBL, DUA, evaluación formativa).
+                </p>
+
+                <div class="subtarea">
+                    <h4><i class="fas fa-check-circle" style="color:#27AE60;"></i> Subtarea 1: Diseño y validación del currículo</h4>
+                    <p><strong>Pregunta orientadora:</strong> ¿Cómo garantizamos un currículo actualizado, alineado y que realmente desarrolle las habilidades que queremos en nuestros estudiantes?</p>
+                    
+                    <div style="margin-top:0.8rem;">
+                        <div style="background:#f8f9fa;padding:0.8rem 1rem;border-radius:8px;margin-bottom:0.8rem;">
+                            <p style="font-weight:600;color:var(--primary);margin-bottom:0.3rem;">📌 Revisión y actualización de áreas</p>
+                            <div style="background:#e8f5e9;padding:0.5rem 0.8rem;border-radius:6px;display:inline-block;margin-bottom:0.3rem;">
+                                <span style="font-weight:600;color:#27AE60;"><i class="fas fa-check-circle"></i> Avance: 80%</span>
+                            </div>
+                            <p style="font-size:0.9rem;color:#555;margin:0.3rem 0;">
+                                <strong>Áreas básicas:</strong> Matemáticas, Español, Sociales y Ciencias <strong>(80%)</strong>
+                            </p>
+                            <p style="font-size:0.9rem;color:#555;margin:0;">
+                                <strong>Áreas complementarias:</strong> Se iniciará la revisión curricular desde la primera semana de agosto (Inglés, Informática, Educación Física, Arte, Ética)
+                            </p>
+                            <div style="margin-top:0.5rem;padding:0.5rem 0.8rem;background:#f0f7ff;border-radius:6px;border-left:3px solid #2E86C1;">
+                                <a href="https://minigutcha-svg.github.io/curriculoCEHUELLAS/" target="_blank" style="color:#2E86C1;font-weight:600;text-decoration:none;font-size:0.9rem;">
+                                    <i class="fas fa-external-link-alt"></i> Ir a Currículo
+                                </a>
+                                <span style="font-size:0.8rem;color:#666;margin-left:0.5rem;">— Currículo completo Pre-Jardín a 5°</span>
+                            </div>
+                        </div>
+
+                        <div style="background:#f8f9fa;padding:0.8rem 1rem;border-radius:8px;margin-bottom:0.8rem;">
+                            <p style="font-weight:600;color:var(--primary);margin-bottom:0.3rem;">📌 Metas de salida por grado</p>
+                            <p style="font-size:0.9rem;color:#555;margin-bottom:0.3rem;">
+                                Se definirán metas de salida claras y cuantificables para cada grado, acompañadas de evidencias observables que permitan verificar su alcance al finalizar el año escolar.
+                            </p>
+                            <div style="background:#e8f5e9;padding:0.5rem 0.8rem;border-radius:6px;display:inline-block;">
+                                <span style="font-weight:600;color:#27AE60;"><i class="fas fa-check-circle"></i> Avance: 80%</span>
+                                <span style="font-size:0.85rem;color:#555;margin-left:0.5rem;">Falta presentación al liderazgo académico y aprobación del Consejo Académico</span>
+                            </div>
+                        </div>
+
+                        <div style="background:#f8f9fa;padding:0.8rem 1rem;border-radius:8px;margin-bottom:0.8rem;">
+                            <p style="font-weight:600;color:var(--primary);margin-bottom:0.3rem;">📌 Alineación con Estándares y DBA</p>
+                            <p style="font-size:0.9rem;color:#555;margin-bottom:0.3rem;">
+                                Se verificará que el currículo esté alineado con los referentes nacionales (DBA, Estándares Básicos de Competencias).
+                            </p>
+                            <div style="background:#e8f5e9;padding:0.5rem 0.8rem;border-radius:6px;display:inline-block;">
+                                <span style="font-weight:600;color:#27AE60;"><i class="fas fa-check-circle"></i> Avance: 80%</span>
+                                <span style="font-size:0.85rem;color:#555;margin-left:0.5rem;">Falta presentación al liderazgo académico y aprobación del Consejo Académico</span>
+                            </div>
+                        </div>
+
+                        <div style="background:#f8f9fa;padding:0.8rem 1rem;border-radius:8px;">
+                            <p style="font-weight:600;color:var(--primary);margin-bottom:0.3rem;">📌 Fortalecimiento del SIEE</p>
+                            <p style="font-size:0.9rem;color:#555;">
+                                Se fortalecerá el Sistema Institucional de Evaluación de Estudiantes (SIEE) para que sea coherente con el currículo, el modelo pedagógico STEAM + PBL y las necesidades especiales de los estudiantes (PIAR).
+                            </p>
+                            <div style="background:#fff3e0;padding:0.5rem 0.8rem;border-radius:6px;margin-top:0.3rem;">
+                                <span style="font-size:0.85rem;color:#E67E22;"><i class="fas fa-clock"></i> Pendiente:</span>
+                                <span style="font-size:0.85rem;color:#555;">Se iniciará después de conformado el Comité MTSS y aprobado el modelo pedagógico y el currículo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab2">
+                <h3 style="color:var(--primary);margin-bottom:1.5rem;">🛠️ Tarea 2: Validación de la Implementación del Currículo en el Aula</h3>
+                <p style="color:#555;margin-bottom:1.5rem;font-size:0.95rem;">
+                    Una vez definido el currículo, es fundamental validar que este se esté implementando de manera efectiva en el aula y que los estudiantes estén alcanzando las metas propuestas.
+                </p>
+
+                <div class="subtarea">
+                    <h4><i class="fas fa-check-circle" style="color:#27AE60;"></i> Subtarea 2.1: Establecer procesos internos de validación y seguimiento de la práctica docente</h4>
+                    <p><strong>Pregunta orientadora:</strong> ¿Qué procesos internos vamos a tener para validar que se están alcanzando las metas del currículo en el aula?</p>
+                    
+                    <div style="margin-top:0.8rem;">
+                        <div style="background:#f0f7ff;padding:0.8rem 1rem;border-radius:8px;border-left:4px solid #2E86C1;margin-bottom:0.8rem;">
+                            <p style="font-weight:600;color:var(--primary);margin-bottom:0.3rem;">🔍 Observación de Aula con Herramientas ELEOT (Cognia)</p>
+                            <p style="font-size:0.9rem;color:#555;margin:0;">
+                                Se aplicarán las herramientas de observación de aula ELEOT (Effective Learning Environment Observation Tool), pertenecientes a la organización internacional Cognia. Estas herramientas permitirán validar que los procesos de los profesores y el aprendizaje de los estudiantes se estén desarrollando de manera efectiva dentro del aula.
+                            </p>
+                        </div>
+
+                        <div style="background:#f8f9fa;padding:0.8rem 1rem;border-radius:8px;margin-bottom:0.8rem;">
+                            <p style="font-weight:600;color:var(--primary);margin-bottom:0.3rem;">📋 Creación de Protocolos, Flujogramas y Formatos</p>
+                            <p style="font-size:0.9rem;color:#555;margin:0;">
+                                Se diseñarán e implementarán protocolos, flujogramas y formatos estandarizados para realizar el seguimiento de todo el proceso educativo:
+                            </p>
+                            <ul style="margin-top:0.5rem;padding-left:1.5rem;font-size:0.9rem;color:#555;">
+                                <li><strong>Seguimiento a Estudiantes:</strong> Registro de avances académicos, bitácoras de proyectos, evaluación de competencias, monitoreo de metas de salida.</li>
+                                <li><strong>Seguimiento a Profesores:</strong> Observación de clase, autoevaluación docente, planes de mejora, registro de implementación del modelo STEAM + PBL.</li>
+                                <li><strong>Seguimiento al Proceso y Análisis de Datos:</strong> Flujogramas para recolección y sistematización de información, dashboards para análisis de resultados, protocolos para toma de decisiones basadas en datos.</li>
+                                <li><strong>Seguimiento a la Alineación de Evaluaciones:</strong> Verificación de que todas las evaluaciones estén alineadas con el currículo, el modelo pedagógico y las necesidades especiales de los estudiantes.</li>
+                            </ul>
+                        </div>
+
+                        <div style="background:#f8f9fa;padding:0.8rem 1rem;border-radius:8px;">
+                            <p style="font-weight:600;color:var(--primary);margin-bottom:0.3rem;">📊 Análisis de Resultados Académicos</p>
+                            <p style="font-size:0.9rem;color:#555;margin:0;">
+                                Se realizará un seguimiento periódico de los resultados académicos de los estudiantes para identificar fortalezas y áreas de mejora en la implementación.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subtarea">
+                    <h4><i class="fas fa-check-circle" style="color:#27AE60;"></i> Subtarea 2.2: Utilizar evaluaciones externas para validar la calidad de la enseñanza</h4>
+                    <p><strong>Pregunta orientadora:</strong> ¿Qué evaluaciones externas pueden validar la calidad de la enseñanza?</p>
+                    
+                    <div style="margin-top:0.8rem;overflow-x:auto;">
+                        <table style="width:100%;border-collapse:collapse;font-size:0.95rem;">
+                            <thead>
+                                <tr style="background:var(--primary);color:white;">
+                                    <th style="padding:0.8rem 1rem;text-align:left;border-radius:8px 0 0 0;">Evaluación Externa</th>
+                                    <th style="padding:0.8rem 1rem;text-align:left;">Área de evaluación</th>
+                                    <th style="padding:0.8rem 1rem;text-align:left;border-radius:0 8px 0 0;">Propósito</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom:1px solid #eee;">
+                                    <td style="padding:0.8rem 1rem;font-weight:600;color:var(--primary);">Pruebas Educate</td>
+                                    <td style="padding:0.8rem 1rem;">Evaluación integral del currículo</td>
+                                    <td style="padding:0.8rem 1rem;">Validar la pertinencia del currículo y su alineación con los estándares nacionales.</td>
+                                </tr>
+                                <tr style="border-bottom:1px solid #eee;">
+                                    <td style="padding:0.8rem 1rem;font-weight:600;color:var(--primary);">IDELI</td>
+                                    <td style="padding:0.8rem 1rem;">Lenguaje</td>
+                                    <td style="padding:0.8rem 1rem;">Validar que la forma en que se está enseñando lenguaje sea coherente con el modelo pedagógico STEAM + PBL.</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:0.8rem 1rem;font-weight:600;color:var(--primary);">Pruebas específicas de matemáticas <span style="font-weight:400;color:#999;font-size:0.8rem;">(por definir)</span></td>
+                                    <td style="padding:0.8rem 1rem;">Matemáticas</td>
+                                    <td style="padding:0.8rem 1rem;">Evaluar el desarrollo de competencias matemáticas en coherencia con el modelo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <h3 style="color:var(--primary);margin-top:2.5rem;margin-bottom:1.5rem;">🧩 Tarea 3: Elaboración y ejecución de política de estudiantes con necesidades educativas especiales</h3>
+                <p style="color:#555;margin-bottom:1.5rem;font-size:0.95rem;">
+                    El Colegio debe garantizar que todos los estudiantes, independientemente de sus condiciones o necesidades, accedan al currículo STEAM+PBL y logren las metas propuestas.
+                </p>
+
+                <div class="subtarea" style="border-left-color:#8E44AD;">
+                    <h4><i class="fas fa-check-circle" style="color:#8E44AD;"></i> Política de Atención a la Diversidad</h4>
+                    <p><strong>Pregunta orientadora:</strong> ¿Cómo garantizamos que los estudiantes con necesidades especiales alcancen el éxito de nuestro currículo?</p>
+                    
+                    <div style="margin-top:0.8rem;">
+                        <div style="background:#f3e5f5;padding:0.8rem 1rem;border-radius:8px;border-left:4px solid #8E44AD;margin-bottom:0.8rem;">
+                            <p style="font-weight:600;color:var(--primary);margin-bottom:0.3rem;">📜 Marco Normativo</p>
+                            <p style="font-size:0.9rem;color:#555;margin:0;">
+                                Ley 1618 de 2013 · Decreto 1421 de 2017 · Principios de inclusión y equidad · Compromisos institucionales
+                            </p>
+                        </div>
+
+                        <div style="background:#f3e5f5;padding:0.8rem 1rem;border-radius:8px;border-left:4px solid #8E44AD;margin-bottom:0.8rem;">
+                            <p style="font-weight:600;color:var(--primary);margin-bottom:0.3rem;">🎯 Ajustes Razonables basados en DUA</p>
+                            <ul style="margin:0.3rem 0 0;padding-left:1.5rem;font-size:0.9rem;color:#555;">
+                                <li><strong>Representación:</strong> ¿Cómo presentamos la información?</li>
+                                <li><strong>Acción y Expresión:</strong> ¿Cómo demuestran lo que aprenden?</li>
+                                <li><strong>Compromiso:</strong> ¿Cómo los motivamos y mantenemos interesados?</li>
+                            </ul>
+                        </div>
+
+                        <div style="background:#f3e5f5;padding:0.8rem 1rem;border-radius:8px;border-left:4px solid #8E44AD;margin-bottom:0.8rem;">
+                            <p style="font-weight:600;color:var(--primary);margin-bottom:0.3rem;">📊 Rutas de Atención (MTSS)</p>
+                            <ul style="margin:0.3rem 0 0;padding-left:1.5rem;font-size:0.9rem;color:#555;">
+                                <li><strong>Nivel 1:</strong> Instrucción de calidad para todos (DUA en el aula)</li>
+                                <li><strong>Nivel 2:</strong> Apoyo adicional para estudiantes con dificultades</li>
+                                <li><strong>Nivel 3:</strong> Intervención intensiva para casos específicos</li>
+                            </ul>
+                        </div>
+
+                        <div style="background:#f3e5f5;padding:0.8rem 1rem;border-radius:8px;border-left:4px solid #8E44AD;margin-bottom:0.8rem;">
+                            <p style="font-weight:600;color:var(--primary);margin-bottom:0.3rem;">📋 Documentos y Herramientas</p>
+                            <ul style="margin:0.3rem 0 0;padding-left:1.5rem;font-size:0.9rem;color:#555;">
+                                <li>PIAR (Plan Individual de Ajustes Razonables)</li>
+                                <li>Registro de seguimiento y evaluación</li>
+                                <li>Protocolos de derivación y acompañamiento</li>
+                            </ul>
+                        </div>
+
+                        <div style="background:#f3e5f5;padding:0.8rem 1rem;border-radius:8px;border-left:4px solid #8E44AD;">
+                            <p style="font-weight:600;color:var(--primary);margin-bottom:0.3rem;">👩‍🏫 Formación Docente</p>
+                            <ul style="margin:0.3rem 0 0;padding-left:1.5rem;font-size:0.9rem;color:#555;">
+                                <li>Capacitación en DUA y atención a la diversidad</li>
+                                <li>Estrategias de aula para la inclusión</li>
+                                <li>Uso de herramientas de evaluación diferenciada</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MTSS ===== -->
+    <section id="mtss">
+        <div class="section-header">
+            <span class="badge">Equipo</span>
+            <h2>Comité MTSS</h2>
+            <p>Multi-Tiered System of Supports - Estructura y funciones</p>
+        </div>
+        <div class="mtss-grid">
+            <div class="mtss-card" onclick="toggleMtss(this)">
+                <div class="avatar"><i class="fas fa-eye"></i></div>
+                <h4>Directora Regional</h4>
+                <div class="rol">Visión Estratégica</div>
+                <div class="funcion">Asegurar sostenibilidad, facilitar recursos y alinear metas del MTSS con la visión de la Fundación ACESCO.</div>
+                <div style="font-size:0.8rem;color:#999;margin-top:0.5rem;"><i class="fas fa-hand-pointer"></i> Click para detalle</div>
+            </div>
+            <div class="mtss-card" onclick="toggleMtss(this)">
+                <div class="avatar"><i class="fas fa-gavel"></i></div>
+                <h4>Rectora</h4>
+                <div class="rol">Liderazgo y Cultura</div>
+                <div class="funcion">Liderar toma de decisiones, validar cambios en calendario/horarios y garantizar que el modelo sea prioridad institucional.</div>
+                <div style="font-size:0.8rem;color:#999;margin-top:0.5rem;"><i class="fas fa-hand-pointer"></i> Click para detalle</div>
+            </div>
+            <div class="mtss-card" onclick="toggleMtss(this)">
+                <div class="avatar"><i class="fas fa-tasks"></i></div>
+                <h4>Coordinador Académico</h4>
+                <div class="rol">Gestor del Modelo</div>
+                <div class="funcion">Arquitecto del sistema: coordina la "Caja de Herramientas", monitorea indicadores académicos y asegura el enfoque en competencias.</div>
+                <div style="font-size:0.8rem;color:#999;margin-top:0.5rem;"><i class="fas fa-hand-pointer"></i> Click para detalle</div>
+            </div>
+            <div class="mtss-card" onclick="toggleMtss(this)">
+                <div class="avatar"><i class="fas fa-heart"></i></div>
+                <h4>Psicóloga de Estudiantes</h4>
+                <div class="rol">Gestora de Apoyos</div>
+                <div class="funcion">Líder de Niveles 2 y 3; gestiona rutas de atención para estudiantes con retos de aprendizaje o psicosociales.</div>
+                <div style="font-size:0.8rem;color:#999;margin-top:0.5rem;"><i class="fas fa-hand-pointer"></i> Click para detalle</div>
+            </div>
+            <div class="mtss-card" onclick="toggleMtss(this)">
+                <div class="avatar"><i class="fas fa-users"></i></div>
+                <h4>Psicóloga de Padres</h4>
+                <div class="rol">Enlace Familia-Colegio</div>
+                <div class="funcion">Coordina el compromiso de las familias; asegura que los apoyos del colegio tengan continuidad en el hogar.</div>
+                <div style="font-size:0.8rem;color:#999;margin-top:0.5rem;"><i class="fas fa-hand-pointer"></i> Click para detalle</div>
+            </div>
+            <div class="mtss-card" onclick="toggleMtss(this)">
+                <div class="avatar"><i class="fas fa-database"></i></div>
+                <h4>Profesor de Informática</h4>
+                <div class="rol">Analista de Sistemas</div>
+                <div class="funcion">Diseña y automatiza el sistema de recolección de datos (dashboards, formularios, matrices); visualiza los avances.</div>
+                <div style="font-size:0.8rem;color:#999;margin-top:0.5rem;"><i class="fas fa-hand-pointer"></i> Click para detalle</div>
+            </div>
+            <div class="mtss-card" onclick="toggleMtss(this)">
+                <div class="avatar"><i class="fas fa-child"></i></div>
+                <h4>Prof. de Preescolar</h4>
+                <div class="rol">Voz de la Base</div>
+                <div class="funcion">Aporta la mirada del desarrollo inicial; detecta barreras en la base de la pirámide y valida la viabilidad de las estrategias en aula.</div>
+                <div style="font-size:0.8rem;color:#999;margin-top:0.5rem;"><i class="fas fa-hand-pointer"></i> Click para detalle</div>
+            </div>
+            <div class="mtss-card" onclick="toggleMtss(this)">
+                <div class="avatar"><i class="fas fa-chalkboard"></i></div>
+                <h4>Prof. de Primaria</h4>
+                <div class="rol">Voz del Aula</div>
+                <div class="funcion">Prueba las herramientas de Nivel 1 en el día a día y reporta qué funciona y qué requiere ajuste pedagógico real.</div>
+                <div style="font-size:0.8rem;color:#999;margin-top:0.5rem;"><i class="fas fa-hand-pointer"></i> Click para detalle</div>
+            </div>
+        </div>
+
+        <h3 style="text-align:center;color:var(--primary);margin-top:4rem;margin-bottom:2rem;">⚡ Las 3 Reglas de Oro del Comité MTSS</h3>
+        <div class="reglas-grid">
+            <div class="regla-card">
+                <span class="numero">01</span>
+                <h4>Regla de la Evidencia</h4>
+                <p style="color:#555;font-size:0.95rem;">"Nadie trae problemas sin un dato mínimo"</p>
+                <p style="color:#999;font-size:0.85rem;margin-top:0.5rem;">El Comité no discute opiniones, discute hechos.</p>
+            </div>
+            <div class="regla-card">
+                <span class="numero">02</span>
+                <h4>Regla de la Difusión</h4>
+                <p style="color:#555;font-size:0.95rem;">"Traducir las decisiones técnicas a lenguaje aplicable"</p>
+                <p style="color:#999;font-size:0.85rem;margin-top:0.5rem;">Los docentes facilitan la aplicación en el salón de clases.</p>
+            </div>
+            <div class="regla-card">
+                <span class="numero">03</span>
+                <h4>Regla del Seguimiento</h4>
+                <p style="color:#555;font-size:0.95rem;">"Acta de Decisiones con respuesta clara"</p>
+                <p style="color:#999;font-size:0.85rem;margin-top:0.5rem;">¿Qué estrategia? ¿A qué estudiante? ¿Quién verifica en 15 días?</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CRONOGRAMA ===== -->
+    <section id="cronograma" style="max-width:1200px;">
+        <div class="section-header">
+            <span class="badge">Plan de acción</span>
+            <h2>Cronograma de Implementación</h2>
+            <p>Ruta crítica para la implementación del modelo educativo 2025</p>
+        </div>
+
+        <div style="background:white;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem;overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;min-width:700px;">
+                <thead>
+                    <tr style="background:var(--gradient);color:white;">
+                        <th style="padding:0.8rem 0.6rem;text-align:center;border-radius:8px 0 0 0;width:40px;">No.</th>
+                        <th style="padding:0.8rem 0.6rem;text-align:left;">ACTIVIDAD</th>
+                        <th style="padding:0.8rem 0.6rem;text-align:center;">JUL</th>
+                        <th style="padding:0.8rem 0.6rem;text-align:center;">AGO</th>
+                        <th style="padding:0.8rem 0.6rem;text-align:center;">SEP</th>
+                        <th style="padding:0.8rem 0.6rem;text-align:center;">OCT</th>
+                        <th style="padding:0.8rem 0.6rem;text-align:center;">NOV</th>
+                        <th style="padding:0.8rem 0.6rem;text-align:center;border-radius:0 8px 0 0;">DIC</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom:1px solid #eee;">
+                        <td style="padding:0.6rem;text-align:center;font-weight:600;color:var(--primary);">1</td>
+                        <td style="padding:0.6rem;">Definir el equipo MTSS Colegio Huellas</td>
+                        <td style="padding:0.6rem;text-align:center;background:#e8f5e9;border-radius:4px;">●</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #eee;background:#f8f9fa;">
+                        <td style="padding:0.6rem;text-align:center;font-weight:600;color:var(--primary);">2</td>
+                        <td style="padding:0.6rem;">Organización y análisis de data disponible (R académicos, ENLEF, P. Edúcate)</td>
+                        <td style="padding:0.6rem;text-align:center;background:#e8f5e9;border-radius:4px;">●</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #eee;">
+                        <td style="padding:0.6rem;text-align:center;font-weight:600;color:var(--primary);">3</td>
+                        <td style="padding:0.6rem;">Socializar al FCNG el cronograma de trabajo</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;background:#e8f5e9;border-radius:4px;">1 sem</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #eee;background:#f8f9fa;">
+                        <td style="padding:0.6rem;text-align:center;font-weight:600;color:var(--primary);">4</td>
+                        <td style="padding:0.6rem;">Capacitación interna equipo MTSS + equipo total de docentes y funcionarios</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;background:#e8f5e9;border-radius:4px;">2 y 3 sem</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #eee;">
+                        <td style="padding:0.6rem;text-align:center;font-weight:600;color:var(--primary);">5</td>
+                        <td style="padding:0.6rem;">Capacitación MTSS por parte del CNG</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;background:#e8f5e9;border-radius:4px;">4 sem</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #eee;background:#f8f9fa;">
+                        <td style="padding:0.6rem;text-align:center;font-weight:600;color:var(--primary);">6</td>
+                        <td style="padding:0.6rem;">Capacitación en IDEL y PHONICS a psicólogas # 1</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;background:#e8f5e9;border-radius:4px;">●</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #eee;">
+                        <td style="padding:0.6rem;text-align:center;font-weight:600;color:var(--primary);">7</td>
+                        <td style="padding:0.6rem;">Capacitación en SRSS # 1</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;background:#e8f5e9;border-radius:4px;">●</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #eee;background:#f8f9fa;">
+                        <td style="padding:0.6rem;text-align:center;font-weight:600;color:var(--primary);">8</td>
+                        <td style="padding:0.6rem;">Aplicación 2do simulacro Edúcate</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;background:#e8f5e9;border-radius:4px;">●</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #eee;">
+                        <td style="padding:0.6rem;text-align:center;font-weight:600;color:var(--primary);">9</td>
+                        <td style="padding:0.6rem;">Primera reunión MTSS equipo Col. Huellas</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;background:#e8f5e9;border-radius:4px;">●</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #eee;background:#f8f9fa;">
+                        <td style="padding:0.6rem;text-align:center;font-weight:600;color:var(--primary);">10</td>
+                        <td style="padding:0.6rem;">Capacitación en IDEL y PHONICS a psicólogas # 2</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;background:#e8f5e9;border-radius:4px;">1 sem</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #eee;">
+                        <td style="padding:0.6rem;text-align:center;font-weight:600;color:var(--primary);">11</td>
+                        <td style="padding:0.6rem;">Capacitación en SRSS # 2</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;background:#e8f5e9;border-radius:4px;">1 sem</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                    </tr>
+                    <tr style="border-bottom:1px solid #eee;background:#f8f9fa;">
+                        <td style="padding:0.6rem;text-align:center;font-weight:600;color:var(--primary);">12</td>
+                        <td style="padding:0.6rem;">Aplicación de pruebas al curso piloto 3o ó 4o</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;background:#e8f5e9;border-radius:4px;">●</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                    </tr>
+                    <tr>
+                        <td style="padding:0.6rem;text-align:center;font-weight:600;color:var(--primary);">13</td>
+                        <td style="padding:0.6rem;">Segunda reunión MTSS equipo Col. Huellas</td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;"></td>
+                        <td style="padding:0.6rem;text-align:center;background:#e8f5e9;border-radius:4px;">●</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1.5rem;justify-content:center;font-size:0.85rem;color:#555;">
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+                <span style="display:inline-block;width:16px;height:16px;background:#e8f5e9;border-radius:4px;"></span>
+                <span>Actividad programada</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+                <span style="display:inline-block;width:16px;height:16px;background:var(--gradient);border-radius:4px;"></span>
+                <span>Mes con actividades</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4><i class="fas fa-seedling"></i> Huellas de la Esperanza</h4>
+                <p>Transformando vidas a través de la educación en Malambo, Atlántico.</p>
+                <p style="margin-top:0.5rem;"><i class="fas fa-map-pin"></i> Malambo, Atlántico - Colombia</p>
+                <p><i class="fas fa-heart" style="color:#E74C3C;"></i> Fundación Acesco</p>
+            </div>
+            <div>
+                <h4>Enlaces rápidos</h4>
+                <a href="#esquema">Esquema</a><br>
+                <a href="#modelo">Modelo STEAM+PBL</a><br>
+                <a href="#columnas">4 Columnas</a><br>
+                <a href="#mtss">Comité MTSS</a>
+            </div>
+            <div>
+                <h4>Recursos</h4>
+                <a href="#"><i class="fas fa-file-pdf"></i> Documento completo</a><br>
+                <a href="#"><i class="fas fa-file-alt"></i> Metas de salida</a><br>
+                <a href="#"><i class="fas fa-chart-bar"></i> Dashboard de indicadores</a>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <p><i class="fas fa-envelope"></i> contacto@huellasesperanza.edu.co</p>
+                <p><i class="fas fa-phone"></i> +57 300 000 0000</p>
+                <div style="display:flex;gap:1rem;margin-top:0.5rem;font-size:1.5rem;">
+                    <a href="#" style="color:rgba(255,255,255,0.7);"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="color:rgba(255,255,255,0.7);"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color:rgba(255,255,255,0.7);"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Colegio Huellas de la Esperanza - Fundación Acesco. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <button class="floating-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i> Inicio
+    </button>
+
+    <script>
+        document.getElementById('navToggle').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        function toggleMtss(card) {
+            card.classList.toggle('active');
+        }
+
+        function switchTab(button, tabId) {
+            document.querySelectorAll('.tabs-nav button').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            button.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    const offsetTop = target.offsetTop - 70;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        console.log('🌱 Huellas de la Esperanza - Modelo Educativo cargado exitosamente');
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
